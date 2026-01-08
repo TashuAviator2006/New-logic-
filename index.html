@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Aviator Signal</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  body{
+    background:#0b1020;
+    color:#fff;
+    font-family: Arial, sans-serif;
+    padding:20px;
+  }
+  .box{
+    max-width:420px;
+    margin:auto;
+    background:#121a33;
+    padding:20px;
+    border-radius:12px;
+    box-shadow:0 0 20px rgba(0,255,255,0.15);
+  }
+  h2{
+    text-align:center;
+    color:#00f7ff;
+  }
+  input,button{
+    width:100%;
+    padding:12px;
+    margin-top:10px;
+    border-radius:8px;
+    border:none;
+    font-size:16px;
+  }
+  input{background:#0b132b;color:#fff;}
+  button{
+    background:#00f7ff;
+    font-weight:bold;
+    cursor:pointer;
+  }
+  .out{
+    margin-top:20px;
+    background:#0b132b;
+    padding:15px;
+    border-radius:10px;
+    line-height:1.6;
+  }
+</style>
+</head>
+
+<body>
+<div class="box">
+  <h2>AVIATOR SIGNAL</h2>
+
+  <input type="number" id="round" placeholder="Last High Odd Round">
+  <input type="number" id="odd" placeholder="High Odd Value">
+
+  <button onclick="makeSignal()">Generate Signal</button>
+
+  <div class="out" id="result"></div>
+</div>
+
+<script>
+function makeSignal(){
+
+  let R = parseInt(document.getElementById("round").value);
+  let O = parseFloat(document.getElementById("odd").value);
+
+  if(!R || !O){
+    alert("Enter valid round & odd");
+    return;
+  }
+
+  /* ===== INTERNAL CORE LOGIC (HIDDEN) ===== */
+  let base = R + (O * 2);
+
+  /* ===== OFFSET POOL (NO +1/-1 ONLY) ===== */
+  let offsets = [-6, -4, -2, 0, 3, 5, 7];
+  let offset = offsets[Math.floor(Math.random() * offsets.length)];
+
+  /* ===== ROUND RANGE (8+) ===== */
+  let from = Math.round(base + offset);
+  let to   = from + 7;
+
+  /* ===== POSSIBLE ODD RANGE ===== */
+  let minOdd = Math.round(O / 2);
+  let maxOdd = Math.round(O * 3);
+
+  document.getElementById("result").innerHTML = `
+🔔 <b>AVIATOR SIGNAL</b><br><br>
+
+📍 <b>Possible Round Range:</b><br>
+${from} – ${to}<br><br>
+
+✈️ <b>Possible Odd Range:</b><br>
+${minOdd}x – ${maxOdd}x
+  `;
+}
+</script>
+</body>
+</html>
